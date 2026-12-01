@@ -456,6 +456,23 @@
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
+        "moduleName": "AmplitudeSessionReplay",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "zlib",
+        "printedName": "zlib",
+        "declKind": "Import",
+        "moduleName": "AmplitudeSessionReplay"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
         "moduleName": "AmplitudeSessionReplay"
       },
       {
@@ -615,13 +632,6 @@
           "SPIAccessControl",
           "RawDocComment"
         ]
-      },
-      {
-        "kind": "Import",
-        "name": "Compression",
-        "printedName": "Compression",
-        "declKind": "Import",
-        "moduleName": "AmplitudeSessionReplay"
       },
       {
         "kind": "Import",
@@ -6216,6 +6226,57 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "enableTransportCompression",
+            "printedName": "enableTransportCompression",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@AmplitudeSessionReplay@objc(cs)AMPSessionReplayUploadConfig(py)enableTransportCompression",
+            "mangledName": "$s22AmplitudeSessionReplay12UploadConfigC26enableTransportCompressionSbvp",
+            "moduleName": "AmplitudeSessionReplay",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@AmplitudeSessionReplay@objc(cs)AMPSessionReplayUploadConfig(im)enableTransportCompression",
+                "mangledName": "$s22AmplitudeSessionReplay12UploadConfigC26enableTransportCompressionSbvg",
+                "moduleName": "AmplitudeSessionReplay",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(disableMeteredUploads:serverUrl:)",
@@ -6254,6 +6315,57 @@
             "mangledName": "$s22AmplitudeSessionReplay12UploadConfigC21disableMeteredUploads9serverUrlACSb_SSSgtcfc",
             "moduleName": "AmplitudeSessionReplay",
             "objc_name": "initWithDisableMeteredUploads:serverUrl:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(disableMeteredUploads:serverUrl:enableTransportCompression:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UploadConfig",
+                "printedName": "AmplitudeSessionReplay.UploadConfig",
+                "usr": "c:@M@AmplitudeSessionReplay@objc(cs)AMPSessionReplayUploadConfig"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@AmplitudeSessionReplay@objc(cs)AMPSessionReplayUploadConfig(im)initWithDisableMeteredUploads:serverUrl:enableTransportCompression:",
+            "mangledName": "$s22AmplitudeSessionReplay12UploadConfigC21disableMeteredUploads9serverUrl26enableTransportCompressionACSb_SSSgSbtcfc",
+            "moduleName": "AmplitudeSessionReplay",
+            "objc_name": "initWithDisableMeteredUploads:serverUrl:enableTransportCompression:",
             "declAttributes": [
               "AccessControl",
               "ObjC"
@@ -9693,56 +9805,56 @@
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "IntegerLiteral",
-      "offset": 427,
+      "offset": 471,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "IntegerLiteral",
-      "offset": 498,
+      "offset": 542,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "StringLiteral",
-      "offset": 535,
+      "offset": 579,
       "length": 48,
       "value": "\"https:\/\/api-sr.amplitude.com\/sessions\/v2\/track\""
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "StringLiteral",
-      "offset": 617,
+      "offset": 661,
       "length": 51,
       "value": "\"https:\/\/api-sr.eu.amplitude.com\/sessions\/v2\/track\""
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "StringLiteral",
-      "offset": 1150,
+      "offset": 1241,
       "length": 36,
       "value": "\"com.amplitude.sessionreplay.upload\""
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "IntegerLiteral",
-      "offset": 1358,
+      "offset": 1449,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 2232,
+      "offset": 2323,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadClient.swift",
       "kind": "BooleanLiteral",
-      "offset": 7318,
+      "offset": 8286,
       "length": 5,
       "value": "false"
     },
@@ -10904,7 +11016,14 @@
     {
       "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadConfig.swift",
       "kind": "BooleanLiteral",
-      "offset": 616,
+      "offset": 864,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/session-replay-ios\/session-replay-ios\/AmplitudeSessionReplay\/UploadConfig.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1173,
       "length": 5,
       "value": "false"
     },
