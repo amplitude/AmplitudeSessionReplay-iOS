@@ -8,7 +8,7 @@ on:
 
 jobs:
   unit-test:
-    name: Unit iOS ${{ matrix.os }} - Xcode 26.0
+    name: Unit iOS ${{ matrix.os }} - Xcode ${{ matrix.xcode }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     strategy:
@@ -16,21 +16,20 @@ jobs:
       matrix:
         include:
           - runner: macos-15
+            xcode: "26.0"
             os: "18.5"
             device: "iPhone 16"
           - runner: macos-26
+            xcode: "26.5"
             os: "26.5"
             device: "iPhone 17"
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      - name: Set Xcode 26.0
+      - name: Set Xcode ${{ matrix.xcode }}
         run: |
-          sudo xcode-select -switch /Applications/Xcode_26.0.app
+          sudo xcode-select -switch /Applications/Xcode_${{ matrix.xcode }}.app
           xcrun simctl list > /dev/null
-      - name: Install required iOS platform
-        if: matrix.runner == 'macos-26'
-        run: sudo xcodebuild -downloadPlatform iOS
       - name: iOS Tests
         run: |
           xcodebuild test \
