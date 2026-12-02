@@ -8,7 +8,6 @@ import Accelerate
 @_exported import AmplitudeSessionReplay
 import AmplitudeSessionReplay_Private
 import CommonCrypto
-import Compression
 import CoreGraphics
 import Darwin
 import Foundation
@@ -202,7 +201,9 @@ extension AmplitudeSessionReplay.SessionReplay : AmplitudeCore.InterfaceSignalPr
 @objc(AMPSessionReplayUploadConfig) @objcMembers public class UploadConfig : ObjectiveC.NSObject {
   @objc final public let disableMeteredUploads: Swift.Bool
   @objc final public let serverUrl: Swift.String?
+  @objc final public let enableTransportCompression: Swift.Bool
   @objc(initWithDisableMeteredUploads:serverUrl:) public init(disableMeteredUploads: Swift.Bool = false, serverUrl: Swift.String? = nil)
+  @objc(initWithDisableMeteredUploads:serverUrl:enableTransportCompression:) public init(disableMeteredUploads: Swift.Bool = false, serverUrl: Swift.String? = nil, enableTransportCompression: Swift.Bool)
   @objc(initWithDisableMeteredUploads:) convenience public init(disableMeteredUploads: Swift.Bool)
   @objc deinit
 }
