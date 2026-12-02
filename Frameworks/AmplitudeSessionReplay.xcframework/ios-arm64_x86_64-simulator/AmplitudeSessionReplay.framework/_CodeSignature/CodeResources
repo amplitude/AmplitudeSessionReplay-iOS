@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/AmplitudeSessionReplay-Swift.h</key>
 		<data>
-		n9uU2BfnrvYdCqBG1SA/pLKHHMs=
+		OLXCe712IL/3nF2o/gFS/vRFMlA=
 		</data>
 		<key>Headers/AmplitudeSessionReplay.h</key>
 		<data>
@@ -14,47 +14,47 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		9Namigd+gjXgTXkCNhUVO+Ot+oI=
+		Uo8176zU/7/o4dNGTrPZ3PjePMY=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		DI0zCMDl8YGlNp9Aq4YlEp6avaM=
+		7qs0keIlEexicpjZvSzzo8YWG/I=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		ew6I3Lgq/j5yViEElidQdk6B3/k=
+		uNs1U0QNkSlgVlY4vAdojotorGY=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		5PMQwHv4RohKEAbPWR/BYiyyob0=
+		kHg4svqjsS3qgMhftMGX14t3iKM=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		Q631x6FMqEwSR5Af6kdLfbw3y/E=
+		GGGzvfqYD1tiaHc5WtNt5UEPJt0=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		iCgMlC86N6tGIRsd+1h70UtKarQ=
+		qKFhOuarmhMG9Ong7Zvvwvrb2fk=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		DI0zCMDl8YGlNp9Aq4YlEp6avaM=
+		7qs0keIlEexicpjZvSzzo8YWG/I=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		Bu9HiNe0ETNuAxHaof86akPryZA=
+		zzjOAH2oYzX0NQz/hmBJVm6/E2g=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		7ji+HhX437zQ1pdo6/KWi2hiKhg=
+		DYZtwNytwNij63gcjL+ZjvIn1To=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		mPuIK0hsGCWTrQFHjxRT6ZOwhSQ=
+		h+0KzfnrLrn6u70lLru5e0zRUHo=
 		</data>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		fz3rPn99Af6ZVfyqlx6t5ebbnoM=
+		7feW1UCo+6nb+HNKBGoP8At0UVI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -83,7 +83,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			9tjZIRO+MUUHvLwtpVQEi0l210I70BleiaGDM1hWN4w=
+			K37Ig89txxmw2g+3oIOsFfKCPpP7FJryIf82JqPA3hw=
 			</data>
 		</dict>
 		<key>Headers/AmplitudeSessionReplay.h</key>
@@ -97,70 +97,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			BUFylowPQjQIq8vJiCZYEQ6WF6RhLgtvXpvKYU/Jzlo=
+			JLKMOy32JNqRMAyISX/vsoDTUB64eNLiQ+Fh6TlPojk=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0FD7+TuS8yZaf6Hj+lNC1IdMpCpv0dgE7hu59uGKdZQ=
+			tyZuv2s9CCeP8YZYYx3y5KiGQfSKboGEbBsoqb0jJuI=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vjq1gT7McT7AJLrewIZPDY5cQFmzNaxcRqmyfshy6AE=
+			TBEDKmAih08rp0MgvtK40tq/r+1RZwXzhGdgylH2oMs=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eoww5ZfH5vVr5C4wzG9Kq1vB6vJwwxbtRK27fU0+FR8=
+			1mmJFbOS1n3C7siUwv7DTWE2J6OYMcNPHRKtz7AelE0=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CbAlgVXAQoydfqRGZdBsDfh9IPi35fcI6vku2PZ0jtk=
+			CzxrM9v2/aFqsesc/+dPIzdQKamn5y3ho2jkj/ez7pw=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BUFylowPQjQIq8vJiCZYEQ6WF6RhLgtvXpvKYU/Jzlo=
+			JLKMOy32JNqRMAyISX/vsoDTUB64eNLiQ+Fh6TlPojk=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tRBslqjHrSnAVGOhygDMtAI54oQc1FUOH0Fbcw0j4Kw=
+			f71DUj6/CSNv0t0zkkHvfwsNGYnj9fT85PkL/meeb3w=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Xbh8x0cwi5+44f0BJy8ozWRMzAmuQJQJH/lJmjm7a5w=
+			c2iZRMhCrKYzYCXRIIQTNVLaAUHfmKjpUbNJ5FUGhlk=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			J7fb3iWK6p0PscrpW5r0SDghVEkhhJ11i726qQ7PUaQ=
+			dh/EZltbuge4DJhQLbwPyL8k6c3kWCHewTQ8YSp/z78=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeSessionReplay.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UORCxM+4tKJcETXr3NvHLSWlG4Bw+ObTau1fAUZNRf8=
+			3fP6GhTb/hhbOTGs5hNX9uyySUKt2VrY+DfZ2dB1hM0=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

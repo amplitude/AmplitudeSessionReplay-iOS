@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.1 effective-5.10 (swiftlang-6.1.0.110.21 clang-1700.0.13.3)
+// swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios13.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature StrictConcurrency -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name AmplitudeSessionReplay
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -interface-compiler-version 6.1
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
 import AVFoundation
 import Accelerate
 @_exported import AmplitudeCore
@@ -30,7 +30,9 @@ import zlib
 @objc(AMPSessionReplayQualityProfile) public enum QualityProfile : Swift.Int, Swift.Sendable {
   case low, medium, high
   public static let automatic: AmplitudeSessionReplay.QualityProfile
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -43,7 +45,9 @@ extension UIKit.UIView {
   }
 }
 extension CoreGraphics.CGImage {
+  #if compiler(>=5.3) && $NonescapableTypes
   public func cropping(contentsRect: CoreFoundation.CGRect) -> CoreGraphics.CGImage?
+  #endif
 }
 @objc public enum MaskLevel : Swift.Int, Swift.CustomStringConvertible {
   case light = 0
@@ -52,7 +56,9 @@ extension CoreGraphics.CGImage {
   public var description: Swift.String {
     get
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -82,17 +88,23 @@ extension SwiftUI.View {
     @objc deinit
   }
   public static let name: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
   public var name: Swift.String? {
     get
   }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public var customSessionId: Swift.String? {
     @objc get
     @objc set
   }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public var sessionReplay: AmplitudeSessionReplay.SessionReplay? {
     @objc get
     @objc set
   }
+  #endif
   @objc convenience public init(sampleRate: Swift.Float = 0.0, maskLevel: AmplitudeSessionReplay.MaskLevel = .medium, quality: AmplitudeSessionReplay.QualityProfile = .high, enableRemoteConfig: Swift.Bool = true, webviewMappings: [Swift.String : Swift.String] = [:], autoStart: Swift.Bool = true, captureWebViews: Swift.Bool = false, recordLogOptions: AmplitudeSessionReplay.RecordLogOptions = .init())
   @objc public init(config: AmplitudeSessionReplay.SessionReplayPlugin.Config = Config())
   public func setup(analyticsClient: any AmplitudeCore.AnalyticsClient, amplitudeContext: AmplitudeCore.AmplitudeContext)
@@ -100,7 +112,9 @@ extension SwiftUI.View {
   public func onIdentityChanged(_ identity: any AmplitudeCore.AnalyticsIdentity)
   public func onSessionIdChanged(_ sessionId: Swift.Int64)
   public func onOptOutChanged(_ optOut: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
   public func recordLog(level: AmplitudeSessionReplay.RecordLogLevel, message: Swift.String?, date: Foundation.Date = Date())
+  #endif
   @objc public var privacyConfig: AmplitudeSessionReplay.PrivacyConfig {
     @objc get
     @objc set
@@ -111,9 +125,11 @@ extension SwiftUI.View {
   @objc deinit
 }
 extension AmplitudeCore.PluginHost {
+  #if compiler(>=5.3) && $NonescapableTypes
   public var sessionReplay: AmplitudeSessionReplay.SessionReplay? {
     get
   }
+  #endif
 }
 extension AmplitudeSessionReplay.SessionReplayPlugin : AmplitudeCore.InterfaceSignalProvider {
   public var isProviding: Swift.Bool {
@@ -146,10 +162,12 @@ public typealias DeviceId = Swift.String
     @objc get
     @objc set
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public var deviceId: AmplitudeSessionReplay.DeviceId? {
     @objc get
     @objc set
   }
+  #endif
   @objc final public var additionalEventProperties: [Swift.String : Any] {
     @objc get
   }
@@ -162,19 +180,29 @@ public typealias DeviceId = Swift.String
     @objc get
     @objc set
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc convenience public init(apiKey: Swift.String, deviceId: AmplitudeSessionReplay.DeviceId? = nil, sessionId: AmplitudeSessionReplay.SessionId = -1, optOut: Swift.Bool = false, sampleRate: Swift.Float = 0.0, quality: AmplitudeSessionReplay.QualityProfile = .high, webviewMappings: [Swift.String : Swift.String] = [:], logger: (any AmplitudeCore.CoreLogger)? = nil, serverZone: AmplitudeCore.ServerZone = .US, maskLevel: AmplitudeSessionReplay.MaskLevel = .medium, enableRemoteConfig: Swift.Bool = true, uploadConfig: AmplitudeSessionReplay.UploadConfig = UploadConfig(), remoteConfigClient: AmplitudeCore.RemoteConfigClient? = nil, captureWebViews: Swift.Bool = false, recordLogOptions: AmplitudeSessionReplay.RecordLogOptions = RecordLogOptions())
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   convenience public init(apiKey: Swift.String, deviceId: AmplitudeSessionReplay.DeviceId? = nil, sessionId: AmplitudeSessionReplay.SessionId = -1, optOut: Swift.Bool = false, sampleRate: Swift.Float = 0.0, quality: AmplitudeSessionReplay.QualityProfile = .high, webviewMappings: [Swift.String : Swift.String] = [:], logger: (any AmplitudeCore.CoreLogger)? = nil, serverZone: AmplitudeCore.ServerZone = .US, maskLevel: AmplitudeSessionReplay.MaskLevel = .medium, enableRemoteConfig: Swift.Bool = true, uploadConfig: AmplitudeSessionReplay.UploadConfig = UploadConfig(), remoteConfigClient: AmplitudeCore.RemoteConfigClient? = nil, captureWebViews: Swift.Bool = false, recordLogOptions: AmplitudeSessionReplay.RecordLogOptions = RecordLogOptions(), httpClient: any AmplitudeCore.HttpClient)
+  #endif
   @objc final public func start()
   @objc final public func stop()
   @objc final public func flush()
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func recordLog(level: AmplitudeSessionReplay.RecordLogLevel, message: Swift.String?, date: Foundation.Date = Date())
+  #endif
   @objc deinit
 }
 extension AmplitudeSessionReplay.SessionReplay {
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func onEvent(eventType: Swift.String, eventProperties: [Swift.String : Any]? = nil)
+  #endif
   @objc final public func setUserProperties(_ userProperties: [Swift.String : Any])
+  #if compiler(>=5.3) && $NonescapableTypes
   @available(*, deprecated, message: "Use onEvent(eventType:eventProperties:).")
   @objc final public func evaluateTargeting(eventType: Swift.String? = nil, eventProperties: [Swift.String : Any]? = nil)
+  #endif
   @available(*, deprecated, renamed: "setUserProperties(_:)")
   @objc final public func evaluateTargeting(userProperties: [Swift.String : Any])
 }
@@ -202,8 +230,12 @@ extension AmplitudeSessionReplay.SessionReplay : AmplitudeCore.InterfaceSignalPr
   @objc final public let disableMeteredUploads: Swift.Bool
   @objc final public let serverUrl: Swift.String?
   @objc final public let enableTransportCompression: Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc(initWithDisableMeteredUploads:serverUrl:) public init(disableMeteredUploads: Swift.Bool = false, serverUrl: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc(initWithDisableMeteredUploads:serverUrl:enableTransportCompression:) public init(disableMeteredUploads: Swift.Bool = false, serverUrl: Swift.String? = nil, enableTransportCompression: Swift.Bool)
+  #endif
   @objc(initWithDisableMeteredUploads:) convenience public init(disableMeteredUploads: Swift.Bool)
   @objc deinit
 }
