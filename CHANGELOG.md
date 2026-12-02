@@ -1,3 +1,10 @@
+## [0.20.2](https://github.com/amplitude/AmplitudeSessionReplay-iOS/compare/v0.20.1...v0.20.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* update Session Replay framework ([#128](https://github.com/amplitude/AmplitudeSessionReplay-iOS/issues/128)) ([d0be302](https://github.com/amplitude/AmplitudeSessionReplay-iOS/commit/d0be3027fc5fe290a3e88c0fb5673e4dbd64ae07))
+
 ## [0.20.1](https://github.com/amplitude/AmplitudeSessionReplay-iOS/compare/v0.20.0...v0.20.1) (2026-12-02)
 
 
