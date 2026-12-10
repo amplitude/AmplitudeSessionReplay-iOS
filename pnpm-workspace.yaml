@@ -1,0 +1,6 @@
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+
+overrides:
+  # The explicit Swift release configuration never loads the default npm publisher.
+  'semantic-release>@semantic-release/npm': '-'

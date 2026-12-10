@@ -33,6 +33,12 @@ jobs:
         with:
           node-version: "22.23.4"
 
+      - name: Install release dependencies
+        run: |
+          corepack enable pnpm
+          corepack install
+          pnpm install --frozen-lockfile
+
       - name: Semantic Release --dry-run
         if: ${{ github.event.inputs.dryRun == 'true'}}
         env:
@@ -42,8 +48,7 @@ jobs:
           GIT_COMMITTER_NAME: amplitude-sdk-bot
           GIT_COMMITTER_EMAIL: amplitude-sdk-bot@users.noreply.github.com
         run: |
-          npm ci
-          npm exec semantic-release -- --dry-run
+          pnpm exec semantic-release --dry-run
 
       - name: Semantic Release
         if: ${{ github.event.inputs.dryRun == 'false'}}
@@ -54,5 +59,4 @@ jobs:
           GIT_COMMITTER_NAME: amplitude-sdk-bot
           GIT_COMMITTER_EMAIL: amplitude-sdk-bot@users.noreply.github.com
         run: |
-          npm ci
-          npm exec semantic-release
+          pnpm exec semantic-release
