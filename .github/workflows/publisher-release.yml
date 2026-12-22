@@ -1,0 +1,253 @@
+name: Publisher release
+
+# Called only by amplitude/sdk-publisher/.github/workflows/amplitude-session-replay-ios.yml, pinned by full SHA.
+# In a called workflow the github context is the caller's, so every checkout names its repository and ref.
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: dry-run, prepare or publish
+        type: string
+        required: true
+      release_pr:
+        description: Merged release PR number (publish)
+        type: string
+        default: ''
+      prepare_run_id:
+        description: sdk-publisher run ID of the prepare that opened the PR (publish)
+        type: string
+        default: ''
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  source:
+    if: inputs.mode == 'dry-run' || inputs.mode == 'prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      source_sha: ${{ steps.main.outputs.source_sha }}
+    steps:
+      - name: Read the protected main tip
+        id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(gh api repos/amplitude/AmplitudeSessionReplay-iOS/branches/main --jq 'select(.protected == true) | .commit.sha')"
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::AmplitudeSessionReplay-iOS main must be protected.'
+            exit 1
+          fi
+          echo "source_sha=$sha" >> "$GITHUB_OUTPUT"
+
+  plan:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      # Source is only data here: the plan script, its dependencies and release.config.js come from the pinned revision.
+      - name: Checkout source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: amplitude/AmplitudeSessionReplay-iOS
+          ref: ${{ needs.source.outputs.source_sha }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout release tooling
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: amplitude/AmplitudeSessionReplay-iOS
+          ref: ${{ job.workflow_sha }}
+          path: tooling
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26.15.1"
+
+      - name: Install release dependencies
+        working-directory: tooling
+        run: npm ci --ignore-scripts
+
+      - name: Plan the release
+        id: plan
+        working-directory: source
+        env:
+          SOURCE_SHA: ${{ needs.source.outputs.source_sha }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          node ../tooling/scripts/release/plan.mjs --source-sha "$SOURCE_SHA" --workflow-sha "$WORKFLOW_SHA" \
+            --out "$RUNNER_TEMP/release-draft"
+
+      - name: Upload release draft
+        if: steps.plan.outputs.release == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-draft
+          path: ${{ runner.temp }}/release-draft/
+          if-no-files-found: error
+          retention-days: 30
+
+  open-pr:
+    needs: plan
+    if: inputs.mode == 'prepare' && needs.plan.outputs.release == 'true'
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 15
+    environment: amplitude-session-replay-ios-github-prepare
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout release tooling
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: amplitude/AmplitudeSessionReplay-iOS
+          ref: ${{ job.workflow_sha }}
+          path: tooling
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26.15.1"
+
+      - name: Download release draft
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-draft
+          path: ${{ runner.temp }}/release-draft
+
+      - name: Get a release PR token
+        id: octo
+        uses: amplitude/actions/octo-sts@a225e85fb977d92a74516d364726e42be4408907 # v0
+        with:
+          domain: octo-sts.ops.amplitude.com
+          scope: amplitude/AmplitudeSessionReplay-iOS
+          identity: sdk-publisher-amplitude-session-replay-ios-prepare
+
+      - name: Open the release PR as a draft
+        id: pr
+        env:
+          GH_TOKEN: ${{ steps.octo.outputs.token }}
+        run: |
+          node tooling/scripts/release/github.mjs prepare --draft "$RUNNER_TEMP/release-draft" \
+            --out "$RUNNER_TEMP/release-plan/release-plan.json"
+
+      - name: Upload release plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-plan-842226948-${{ steps.pr.outputs.release_pr }}
+          path: ${{ runner.temp }}/release-plan/release-plan.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # Last step: until it runs, the release PR stays a draft, which cannot be merged.
+      - name: Mark the release PR ready for review
+        env:
+          GH_TOKEN: ${{ steps.octo.outputs.token }}
+          RELEASE_PR: ${{ steps.pr.outputs.release_pr }}
+        run: node tooling/scripts/release/github.mjs ready --release-pr "$RELEASE_PR"
+
+  verify:
+    if: inputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      merge_sha: ${{ steps.verify.outputs.merge_sha }}
+    steps:
+      - name: Checkout release tooling
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: amplitude/AmplitudeSessionReplay-iOS
+          ref: ${{ job.workflow_sha }}
+          path: tooling
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26.15.1"
+
+      - name: Download release plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-plan-842226948-${{ inputs.release_pr }}
+          path: ${{ runner.temp }}/release-plan
+          run-id: ${{ inputs.prepare_run_id }}
+          github-token: ${{ github.token }}
+          repository: amplitude/sdk-publisher
+
+      - name: Verify the approved release
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PR: ${{ inputs.release_pr }}
+          PREPARE_RUN_ID: ${{ inputs.prepare_run_id }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          node tooling/scripts/release/github.mjs verify --plan "$RUNNER_TEMP/release-plan/release-plan.json" \
+            --release-pr "$RELEASE_PR" --prepare-run-id "$PREPARE_RUN_ID" --workflow-sha "$WORKFLOW_SHA"
+
+  publish:
+    needs: verify
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 30
+    environment: amplitude-session-replay-ios-github-publish
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout release tooling
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: amplitude/AmplitudeSessionReplay-iOS
+          ref: ${{ job.workflow_sha }}
+          path: tooling
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26.15.1"
+
+      - name: Download release plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-plan-842226948-${{ inputs.release_pr }}
+          path: ${{ runner.temp }}/release-plan
+          run-id: ${{ inputs.prepare_run_id }}
+          github-token: ${{ github.token }}
+          repository: amplitude/sdk-publisher
+
+      - name: Get a release token
+        id: octo
+        uses: amplitude/actions/octo-sts@a225e85fb977d92a74516d364726e42be4408907 # v0
+        with:
+          domain: octo-sts.ops.amplitude.com
+          scope: amplitude/AmplitudeSessionReplay-iOS
+          identity: sdk-publisher-amplitude-session-replay-ios-publish
+
+      - name: Tag and publish the release
+        env:
+          GH_TOKEN: ${{ steps.octo.outputs.token }}
+          MERGE_SHA: ${{ needs.verify.outputs.merge_sha }}
+        run: |
+          node tooling/scripts/release/github.mjs publish --plan "$RUNNER_TEMP/release-plan/release-plan.json" \
+            --merge-sha "$MERGE_SHA"
