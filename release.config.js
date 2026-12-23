@@ -1,5 +1,4 @@
 module.exports = {
-  "branches": ["main"],
   "plugins": [
     ["@semantic-release/commit-analyzer", {
       "preset": "angular",
@@ -12,11 +11,6 @@ module.exports = {
     }],
     ["@semantic-release/changelog", {
       "changelogFile": "CHANGELOG.md"
-    }],
-    "@semantic-release/github",
-    ["@semantic-release/git", {
-      "assets": ["CHANGELOG.md"],
-      "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
     }],
   ],
 }
