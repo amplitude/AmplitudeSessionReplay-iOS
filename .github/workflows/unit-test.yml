@@ -4,7 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  workflow_call:
 
 jobs:
   unit-test:
@@ -44,3 +43,22 @@ jobs:
           name: test-results-ios-${{ matrix.os }}
           path: ${{ runner.temp }}/tests.xcresult
           if-no-files-found: ignore
+
+  unit-test-result:
+    name: Unit Test Result
+    needs: unit-test
+    # Runs even when a test job fails, because a skipped required check counts as passing.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every test job to succeed
+        env:
+          UNIT_TEST: ${{ needs.unit-test.result }}
+        run: |
+          echo "unit-test: $UNIT_TEST"
+          if [[ "$UNIT_TEST" != success ]]; then
+            echo "::error::Every unit test job must succeed."
+            exit 1
+          fi
